@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Chakra+Petch:ital,wght@0,300;0,400;0,600;1,300&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #030d12;
+  --panel: rgba(3, 18, 26, 0.94);
+  --pb: rgba(0, 220, 190, 0.16);
+  --cyan: #00dfc4;
+  --cyan-d: rgba(0, 223, 196, 0.12);
+  --cyan-g: rgba(0, 223, 196, 0.4);
+  --purple: #7c3aed;
+  --orange: #f97316;
+  --red: #ef4444;
+  --green: #22c55e;
+  --yellow: #eab308;
+  --text: #9dd4cc;
+  --td: rgba(120, 180, 170, 0.45);
+  --tb: #e0fff9;
+  --ft: 'Orbitron', monospace;
+  --fm: 'Share Tech Mono', monospace;
+  --fb: 'Chakra Petch', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--fb);
+  overflow: hidden;
+}
+
+/* Scanlines */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 9999;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.06) 2px, rgba(0,0,0,0.06) 4px);
+  pointer-events: none;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 2px; height: 2px; }
+::-webkit-scrollbar-thumb { background: var(--pb); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ─── ANIMATIONS ──────────────────────────── */
+@keyframes logo-glitch {
+  0%, 90%, 100% { text-shadow: 0 0 24px var(--cyan-g), 0 0 50px rgba(0,223,196,.18); transform: none; }
+  91% { text-shadow: -2px 0 var(--red), 2px 0 var(--cyan); transform: skewX(-1deg); }
+  92% { text-shadow: 2px 0 var(--purple), -2px 0 var(--cyan); transform: skewX(1deg); }
+  93% { text-shadow: 0 0 24px var(--cyan-g); transform: none; }
+  94% { text-shadow: -3px 0 var(--red), 3px 0 var(--cyan); transform: skewX(-2deg); }
+  95% { text-shadow: 0 0 24px var(--cyan-g); transform: none; }
+}
+@keyframes pdot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: .3; transform: scale(.5); }
+}
+@keyframes scan {
+  0%   { top: -2px; opacity: .8; }
+  100% { top: 100%; opacity: 0; }
+}
+@keyframes ping {
+  0%   { transform: translate(-50%, -50%) scale(1); opacity: .85; }
+  100% { transform: translate(-50%, -50%) scale(4.5); opacity: 0; }
+}
+@keyframes throb {
+  0%, 100% { box-shadow: 0 0 8px var(--red); }
+  50%       { box-shadow: 0 0 18px var(--red), 0 0 28px rgba(239,68,68,.4); }
+}
+@keyframes card-in {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+@keyframes beam-rotate {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes decay-grow {
+  from { width: 0%; }
+  to   { width: var(--target-w, 0%); }
+}
+@keyframes load-bar {
+  0%   { width: 0%; }
+  20%  { width: 25%; }
+  50%  { width: 60%; }
+  80%  { width: 85%; }
+  100% { width: 100%; }
+}
+
+/* ─── UTILITY CLASSES ─────────────────────── */
+.glitch   { animation: logo-glitch 6s infinite; }
+.pdot     { animation: pdot 1.8s ease-in-out infinite; }
+.scanline { animation: scan 6s linear infinite; }
+.blink    { animation: blink 1.4s step-end infinite; }
+.throb    { animation: throb 1s ease-in-out infinite; }
+.card-in  { animation: card-in .28s ease-out forwards; opacity: 0; }
+.fade-up  { animation: fade-up .35s ease-out forwards; }
+
+.shimmer-text {
+  background: linear-gradient(90deg, var(--cyan) 25%, #fff 50%, var(--cyan) 75%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ─── MAP GRID OVERLAY ───────────────────── */
+.map-grid {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0,223,196,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,223,196,.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* ─── HUD CORNERS ─────────────────────────── */
+.hc { position: fixed; z-index: 10; pointer-events: none; width: 60px; height: 60px; }
+.hc::before, .hc::after { content: ''; position: absolute; background: var(--cyan); box-shadow: 0 0 8px var(--cyan-g); }
+.hc.tl { top: 16px; left: 16px; }
+.hc.tl::before { top: 0; left: 0; width: 2px; height: 24px; }
+.hc.tl::after  { top: 0; left: 0; width: 24px; height: 2px; }
+.hc.tr { top: 16px; right: 16px; }
+.hc.tr::before { top: 0; right: 0; width: 2px; height: 24px; }
+.hc.tr::after  { top: 0; right: 0; width: 24px; height: 2px; }
+.hc.bl { bottom: 16px; left: 16px; }
+.hc.bl::before { bottom: 0; left: 0; width: 2px; height: 24px; }
+.hc.bl::after  { bottom: 0; left: 0; width: 24px; height: 2px; }
+.hc.br { bottom: 16px; right: 16px; }
+.hc.br::before { bottom: 0; right: 0; width: 2px; height: 24px; }
+.hc.br::after  { bottom: 0; right: 0; width: 24px; height: 2px; }
+
+/* ─── PANELS ──────────────────────────────── */
+.ghost-panel {
+  background: var(--panel);
+  border: 1px solid var(--pb);
+  backdrop-filter: blur(16px);
+}
+
+/* ─── INPUT BASE ──────────────────────────── */
+.ghost-input {
+  width: 100%;
+  background: rgba(0, 223, 196, .04);
+  border: 1px solid var(--pb);
+  color: var(--text);
+  font-family: var(--fb);
+  font-size: 12px;
+  padding: 9px 12px;
+  outline: none;
+  border-radius: 2px;
+  transition: border-color .2s;
+}
+.ghost-input:focus    { border-color: var(--cyan); background: rgba(0,223,196,.06); }
+.ghost-input::placeholder { color: var(--td); }
+.ghost-input.error    { border-color: var(--red); }
+
+/* ─── MAPBOX OVERRIDES ────────────────────── */
+.mapboxgl-popup-content {
+  background: rgba(3, 18, 26, .96) !important;
+  border: 1px solid var(--pb) !important;
+  border-radius: 4px !important;
+  padding: 12px 14px !important;
+  box-shadow: 0 0 24px rgba(0, 223, 196, .14) !important;
+  backdrop-filter: blur(12px) !important;
+  color: var(--text) !important;
+  font-family: var(--fb) !important;
+}
+.mapboxgl-popup-tip         { border-top-color: rgba(0, 220, 190, .16) !important; }
+.mapboxgl-ctrl-group        { background: var(--panel) !important; border: 1px solid var(--pb) !important; border-radius: 2px !important; }
+.mapboxgl-ctrl-group button { background: transparent !important; }
+.mapboxgl-ctrl-icon         { filter: invert(.7) sepia(1) saturate(5) hue-rotate(145deg) !important; }
+.mapboxgl-ctrl-attrib       { background: rgba(3, 13, 18, .8) !important; }
+.mapboxgl-ctrl-attrib a     { color: var(--td) !important; }
+
+/* ─── USAGE BANNER ────────────────────────── */
+.usage-banner {
+  position: fixed; top: 56px; left: 0; right: 0; z-index: 90;
+  font-family: var(--fm); font-size: 10px; letter-spacing: .16em;
+  text-align: center; padding: 6px 20px;
+  border-bottom: 1px solid;
+  animation: fade-up .3s ease-out;
+}
+.usage-banner.warn     { background: rgba(234,179,8,.12); border-color: rgba(234,179,8,.3); color: var(--yellow); }
+.usage-banner.danger   { background: rgba(249,115,22,.12); border-color: rgba(249,115,22,.3); color: var(--orange); }
+.usage-banner.critical { background: rgba(239,68,68,.14); border-color: rgba(239,68,68,.3); color: var(--red); animation: throb 1s infinite; }

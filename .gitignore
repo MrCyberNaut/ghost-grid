@@ -1,0 +1,12 @@
+.env.local
+.env.*.local
+node_modules/
+.next/
+out/
+build/
+dist/
+*.pem
+.DS_Store
+Thumbs.db
+public/sw.js
+public/workbox-*.js

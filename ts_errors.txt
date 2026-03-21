@@ -1,0 +1,19 @@
+components/modals/SubmitModal.tsx(79,23): error TS2322: Type '{ children: string; style: { fontSize: number; letterSpacing: string; display: string; }; }' is not assignable to type 'IntrinsicAttributes & { children: ReactNode; color?: string | undefined; className?: string | undefined; shimmer?: boolean | undefined; tag?: "span" | "div" | "h1" | "h2" | undefined; }'.
+  Property 'style' does not exist on type 'IntrinsicAttributes & { children: ReactNode; color?: string | undefined; className?: string | undefined; shimmer?: boolean | undefined; tag?: "span" | "div" | "h1" | "h2" | undefined; }'.
+components/panels/Panels.tsx(36,35): error TS2322: Type '{ children: string; color: string; style: { display: string; fontSize: number; letterSpacing: string; fontFamily: string; }; }' is not assignable to type 'IntrinsicAttributes & { children: ReactNode; color?: string | undefined; className?: string | undefined; shimmer?: boolean | undefined; tag?: "span" | "div" | "h1" | "h2" | undefined; }'.
+  Property 'style' does not exist on type 'IntrinsicAttributes & { children: ReactNode; color?: string | undefined; className?: string | undefined; shimmer?: boolean | undefined; tag?: "span" | "div" | "h1" | "h2" | undefined; }'.
+components/ui/index.tsx(170,3): error TS2322: Type 'string' is not assignable to type 'BadgeVariant'.
+lib/supabase/server.ts(13,16): error TS7006: Parameter 'cookiesToSet' implicitly has an 'any' type.
+lib/supabase/server.ts(15,37): error TS7031: Binding element 'name' implicitly has an 'any' type.
+lib/supabase/server.ts(15,43): error TS7031: Binding element 'value' implicitly has an 'any' type.
+lib/supabase/server.ts(15,50): error TS7031: Binding element 'options' implicitly has an 'any' type.
+lib/supabase/server.ts(34,16): error TS7006: Parameter 'cookiesToSet' implicitly has an 'any' type.
+lib/supabase/server.ts(36,37): error TS7031: Binding element 'name' implicitly has an 'any' type.
+lib/supabase/server.ts(36,43): error TS7031: Binding element 'value' implicitly has an 'any' type.
+lib/supabase/server.ts(36,50): error TS7031: Binding element 'options' implicitly has an 'any' type.
+middleware.ts(34,16): error TS7006: Parameter 'cookiesToSet' implicitly has an 'any' type.
+middleware.ts(35,35): error TS7031: Binding element 'name' implicitly has an 'any' type.
+middleware.ts(35,41): error TS7031: Binding element 'value' implicitly has an 'any' type.
+middleware.ts(39,35): error TS7031: Binding element 'name' implicitly has an 'any' type.
+middleware.ts(39,41): error TS7031: Binding element 'value' implicitly has an 'any' type.
+middleware.ts(39,48): error TS7031: Binding element 'options' implicitly has an 'any' type.
