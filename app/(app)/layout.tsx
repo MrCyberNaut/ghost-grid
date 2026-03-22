@@ -5,12 +5,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const supabase = createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
-  if (!user) redirect("/login");
-
-  const adminEmail = process.env.ADMIN_EMAIL;
-  if (adminEmail && user.email !== adminEmail) {
-    await supabase.auth.signOut();
-    redirect("/login?error=unauthorized");
+  if (!user) {
+    redirect("/login");
   }
 
   return <>{children}</>;

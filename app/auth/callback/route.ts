@@ -11,8 +11,10 @@ export async function GET(request: Request) {
     if (!error) {
       return NextResponse.redirect(`${origin}/`)
     }
+    // Return the user to login page with the actual error from Supabase
+    return NextResponse.redirect(`${origin}/login?error=${encodeURIComponent(error.message)}`)
   }
 
-  // Return the user to login page with an error if setting session fails
-  return NextResponse.redirect(`${origin}/login?error=unauthorized`)
+  // Fallback if no code is present
+  return NextResponse.redirect(`${origin}/login?error=Invalid_OAuth_Request`)
 }

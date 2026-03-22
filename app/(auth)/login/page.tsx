@@ -6,8 +6,10 @@ import { createClient } from "@/lib/supabase/client";
 function LoginContent() {
   const [email, setEmail]       = useState("");
   const [password, setPassword] = useState("");
+  const [mode, setMode]         = useState<"signin" | "signup">("signin");
   const [loading, setLoading]   = useState(false);
   const [error, setError]       = useState("");
+  const [success, setSuccess]   = useState("");
   const [bootPct, setBootPct]   = useState(0);
   const [booted, setBooted]     = useState(false);
   const router      = useRouter();
@@ -26,23 +28,52 @@ function LoginContent() {
   }, []);
 
   useEffect(() => {
-    if (params.get("error") === "unauthorized") {
-      setError("ACCESS DENIED — this terminal is restricted to admin credentials.");
+    const errObj = params.get("error");
+    if (errObj) {
+      if (errObj === "unauthorized") {
+        setError("AUTHENTICATION FAILED OR SESSION EXPIRED.");
+      } else {
+        setError(errObj.toUpperCase());
+      }
     }
   }, [params]);
 
-  const handleLogin = async (e: React.FormEvent) => {
+  const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true); setError("");
-    const { error: authError } = await supabase.auth.signInWithPassword({ email, password });
+    setLoading(true); setError(""); setSuccess("");
+
+    let authError;
+    if (mode === "signup") {
+      const { error, data } = await supabase.auth.signUp({ email, password });
+      authError = error;
+      if (!authError && data?.user?.identities?.length === 0) {
+        authError = new Error("An account with this email already exists so you can't sign up. Please Sign In instead.");
+      } else if (!authError) {
+        setSuccess("ACCOUNT SUCCESSFULLY CREATED. YOU MAY NOW SIGN IN.");
+        setMode("signin");
+        setLoading(false);
+        setPassword("");
+        return;
+      }
+    } else {
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      authError = error;
+      if (authError?.message.includes("Invalid login credentials")) {
+        authError = new Error("Invalid email or password. If you don't have an account, click 'SIGN UP' below.");
+      }
+    }
+
     if (authError) {
       setError(authError.message.toUpperCase());
       setLoading(false);
       return;
     }
-    const next = params.get("next") || "/";
-    router.push(next);
-    router.refresh();
+
+    if (mode === "signin") {
+      const next = params.get("next") || "/";
+      router.push(next);
+      router.refresh();
+    }
   };
 
   const handleGoogleLogin = async () => {
@@ -59,7 +90,7 @@ function LoginContent() {
     }
   };
 
-  const STEPS = ["INITIALIZING GHOST·GRID","CALIBRATING ENCRYPTION","LOADING AUTH MODULE","AWAITING CREDENTIALS"];
+  const STEPS = ["INITIALIZING GHOST·GRID","CALIBRATING ENCRYPTION","LOADING AUTH MODULE","AWAITING LOGIN CREDENTIALS"];
   const step = Math.min(Math.floor((bootPct / 100) * STEPS.length), STEPS.length - 1);
 
   return (
@@ -107,7 +138,7 @@ function LoginContent() {
           </div>
           <div style={{ fontFamily: "var(--fm)", fontSize: 9, color: "var(--td)", letterSpacing: ".28em",
             marginBottom: 32 }}>
-            // RESTRICTED TERMINAL — ADMIN ACCESS ONLY //
+            // END-TO-END ENCRYPTED SECURE CHANNEL //
           </div>
 
           {error && (
@@ -118,19 +149,27 @@ function LoginContent() {
             </div>
           )}
 
-          <form onSubmit={handleLogin} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          {success && (
+            <div style={{ fontFamily: "var(--fm)", fontSize: 10, color: "#10b981",
+              background: "rgba(16,185,129,.07)", border: "1px solid rgba(16,185,129,.25)",
+              padding: "8px 12px", marginBottom: 16, borderRadius: 2, letterSpacing: ".06em" }}>
+              ✓ {success}
+            </div>
+          )}
+
+          <form onSubmit={handleAuth} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             <div>
               <div style={{ fontFamily: "var(--fm)", fontSize: 9, color: "var(--td)", letterSpacing: ".2em",
-                marginBottom: 5, textTransform: "uppercase" }}>OPERATOR ID (EMAIL)</div>
+                marginBottom: 5, textTransform: "uppercase" }}>{mode === "signup" ? "NEW EMAIL ADDRESS" : "EMAIL ADDRESS"}</div>
               <input
                 type="email" value={email} onChange={e => setEmail(e.target.value)}
-                placeholder="admin@ghost-grid.in" required autoFocus
+                placeholder="you@domain.com" required autoFocus
                 className="ghost-input"
               />
             </div>
             <div>
               <div style={{ fontFamily: "var(--fm)", fontSize: 9, color: "var(--td)", letterSpacing: ".2em",
-                marginBottom: 5, textTransform: "uppercase" }}>ACCESS CODE</div>
+                marginBottom: 5, textTransform: "uppercase" }}>PASSWORD</div>
               <input
                 type="password" value={password} onChange={e => setPassword(e.target.value)}
                 placeholder="••••••••••••" required
@@ -147,8 +186,17 @@ function LoginContent() {
               }}
               onMouseEnter={e => { if (!loading) (e.target as HTMLElement).style.background = "rgba(0,223,196,.1)"; }}
               onMouseLeave={e => { if (!loading) (e.target as HTMLElement).style.background = "transparent"; }}>
-              {loading ? "AUTHENTICATING..." : "AUTHENTICATE →"}
+              {loading ? (mode === "signup" ? "CREATING ACCOUNT..." : "SIGNING IN...") : (mode === "signup" ? "CREATE ACCOUNT →" : "SIGN IN →")}
             </button>
+
+            <div style={{ marginTop: 2, textAlign: "center" }}>
+              <button type="button" onClick={() => { setMode(mode === "signin" ? "signup" : "signin"); setError(""); setSuccess(""); }}
+                style={{ background: "transparent", border: "none", color: "var(--td)", fontFamily: "var(--fm)", fontSize: 9, cursor: "pointer", letterSpacing: ".1em", textDecoration: "underline", transition: "color .2s" }}
+                onMouseEnter={e => (e.target as HTMLElement).style.color = "var(--cyan)"}
+                onMouseLeave={e => (e.target as HTMLElement).style.color = "var(--td)"}>
+                {mode === "signup" ? "ALREADY HAVE AN ACCOUNT? SIGN IN" : "DON'T HAVE AN ACCOUNT? SIGN UP"}
+              </button>
+            </div>
 
             <button type="button" disabled={loading} onClick={handleGoogleLogin}
               style={{

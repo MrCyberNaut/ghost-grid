@@ -179,6 +179,15 @@ END;
 $$;
 
 -- ─────────────────────────────────────────────
+-- SEED: Sites (Pre-seeded locations)
+-- ─────────────────────────────────────────────
+INSERT INTO sites (name, codename, area, lat, lng, danger_level, access_type, decay_score, description, entry_intel, best_time, tags, status, source, upvotes) VALUES
+('Elphinstone Mills - Sealed Wing', 'GHOST LOOM', 'Parel', 19.0063, 72.8354, 3, 'FENCED', 85, 'An entire wing of the original 1880s textile mill that was bricked up. Original looms still inside.', 'South-east perimeter wall has a crumbled section behind banyan roots.', '02:00', '{"historical","industrial"}', 'VERIFIED', 'admin', 542),
+('Mahim Fort Sub-Chambers', 'DROWNED KEEP', 'Mahim', 19.0396, 72.8378, 5, 'HIGH-RISK', 92, 'Lower catacombs of the 16th-century fort that flood completely during high tide. Extremely dangerous.', 'Enter only during exact low tide window through the sea-facing arch.', '05:30', '{"coastal","dangerous"}', 'VERIFIED', 'admin', 893),
+('HDIL Ghost Colony', 'CONCRETE DESERT', 'Kurla West', 19.0655, 72.8809, 2, 'OPEN', 30, 'Massive abandoned housing project. Over 3000 empty apartments spanning acres. Very eerie silence.', 'Walk right in through the main gates. No security presence recently.', '16:00', '{"modern-ruins","massive"}', 'VERIFIED', 'reddit', 1204),
+('Sassoon Dock Ice Plant', 'FROSTBITE', 'Colaba', 18.9150, 72.8258, 4, 'RESTRICTED', 75, 'Abandoned 1920s cold storage facility. Massive rusted ammonia compressors.', 'Active docks surround it. Access from the water-facing side.', '03:00', '{"industrial","restricted"}', 'VERIFIED', 'twitter', 450);
+
+-- ─────────────────────────────────────────────
 -- SEED: Intel Feed
 -- ─────────────────────────────────────────────
 INSERT INTO intel_feed (source, source_handle, title, meta) VALUES
