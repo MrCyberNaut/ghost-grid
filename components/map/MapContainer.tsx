@@ -1,7 +1,5 @@
 "use client";
 import { useEffect, useRef, useCallback } from "react";
-import maplibregl from "maplibre-gl";
-import "maplibre-gl/dist/maplibre-gl.css";
 import type { Site } from "@/lib/supabase/types";
 import { DANGER_COLORS } from "@/lib/constants";
 
@@ -11,6 +9,9 @@ interface MapContainerProps {
   onSiteClick: (id: string) => void;
   onMapMove?: (lat: string, lng: string) => void;
 }
+
+import maplibregl from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
 
 declare global {
   interface Window {
@@ -80,15 +81,16 @@ export default function MapContainer({ token, sites, onSiteClick, onMapMove }: M
       const map = new maplibregl.Map({
         container: containerRef.current!,
         style: `https://api.maptiler.com/maps/dataviz-dark/style.json?key=${token}`,
-        center: [72.8777, 19.076],
-        zoom: 12, pitch: 30,
+        center: [72.845, 18.990],
+        zoom: 12, pitch: 0,
       });
       mapRef.current = map;
-      map.addControl(new maplibregl.NavigationControl(), "bottom-right");
+      map.addControl(new maplibregl.NavigationControl({}), "bottom-right");
 
       map.on("load", () => {
         if (!mounted) return;
         sites.forEach(s => addMarker(map, s));
+        fetch("/api/mapbox-usage/increment", { method: "POST" }).catch(() => {});
       });
 
       map.on("mousemove", (e: any) => {
@@ -98,10 +100,10 @@ export default function MapContainer({ token, sites, onSiteClick, onMapMove }: M
 
     init();
 
-    // Bridge functions for popup buttons
-    window.__gg_openSite = (id) => onSiteClick(id);
-    window.__gg_flyTo    = ([lng, lat]) => mapRef.current?.flyTo({ center: [lng, lat], zoom: 15, pitch: 50, duration: 1300 });
-    window.__gg_addMarker = (site) => mapRef.current && addMarker(mapRef.current, site);
+    // Bridge functions for popup buttons and page.tsx
+    window.__gg_openSite    = (id) => onSiteClick(id);
+    window.__gg_flyTo       = ([lng, lat]) => mapRef.current?.flyTo({ center: [lng, lat], zoom: 15, pitch: 50, duration: 1300 });
+    window.__gg_addMarker   = (site) => mapRef.current && addMarker(mapRef.current, site);
     window.__gg_removeMarker = (id) => {
       markersRef.current[id]?.remove();
       delete markersRef.current[id];

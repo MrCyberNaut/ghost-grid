@@ -29,7 +29,7 @@ export default function DashboardPage() {
   const [feedOpen, setFeedOpen]     = useState(false);
   const [modOpen, setModOpen]       = useState(false);
   const [submitOpen, setSubmitOpen] = useState(false);
-  const [coords, setCoords]         = useState({ lat: "19.0760", lng: "72.8777" });
+  const [coords, setCoords]         = useState({ lat: "18.9900", lng: "72.8450" });
   const [toast, setToast]           = useState<string | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout>>();
 
