@@ -16,7 +16,8 @@ const injectCSS = () => {
     .maplibregl-marker { position: absolute; top: 0; left: 0; will-change: transform; pointer-events: none; }
     .maplibregl-marker > * { pointer-events: auto; }
     .maplibregl-popup { position: absolute; pointer-events: none; top: 0; left: 0; }
-    .maplibregl-popup-content { pointer-events: auto; }
+    .maplibregl-popup-content { pointer-events: auto; background:transparent !important; padding:0 !important; box-shadow:none !important; border-radius:0 !important; }
+    .maplibregl-popup-tip { display:none !important; }
     .maplibregl-canvas-container.maplibregl-interactive, .maplibregl-ctrl-group button { cursor: crosshair; }
   `;
   document.head.appendChild(style);
@@ -78,21 +79,23 @@ export default function MapContainer({ token, sites, onSiteClick, onMapMove }: M
       "></div>`;
 
     const popup = new maplibregl.Popup({ offset: 24, closeButton: false }).setHTML(
-      `<div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:rgba(120,180,170,.6);letter-spacing:.2em;margin-bottom:3px">
-         ${site.site_code} // ${site.codename}
-       </div>
-       <div style="font-family:'Chakra Petch',sans-serif;font-size:14px;font-weight:600;color:#e0fff9;margin-bottom:2px">
-         ${site.name}
-       </div>
-       <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:rgba(120,180,170,.6);margin-bottom:9px">
-         📍 ${site.area}
-       </div>
-       <button onclick="window.__gg_openSite('${site.id}')"
-         style="width:100%;font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.12em;
-         padding:5px 10px;border:1px solid #00dfc4;background:transparent;color:#00dfc4;
-         cursor:pointer;text-transform:uppercase;border-radius:2px">
-         OPEN DOSSIER →
-       </button>`
+      `<div style="background:#0d1f1e;border:1px solid #00dfc4;border-radius:4px;padding:12px 14px;min-width:180px">
+         <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:#5ecfbf;letter-spacing:.2em;margin-bottom:3px">
+           ${site.site_code} // ${site.codename}
+         </div>
+         <div style="font-family:'Chakra Petch',sans-serif;font-size:14px;font-weight:600;color:#e0fff9;margin-bottom:2px">
+           ${site.name}
+         </div>
+         <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:#8ecfc9;margin-bottom:9px">
+           📍 ${site.area}
+         </div>
+         <button onclick="window.__gg_openSite('${site.id}')"
+           style="width:100%;font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.12em;
+           padding:5px 10px;border:1px solid #00dfc4;background:transparent;color:#00dfc4;
+           cursor:pointer;text-transform:uppercase;border-radius:2px">
+           OPEN DOSSIER →
+         </button>
+       </div>`
     );
 
     const marker = new maplibregl.Marker({ element: el, anchor: "center" })
